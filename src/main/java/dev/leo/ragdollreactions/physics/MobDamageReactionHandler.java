@@ -64,7 +64,7 @@ public final class MobDamageReactionHandler {
       if (ReactionSettings.general().debug().logging()) {
          RagdollReactions.LOGGER.info(
             "[ragdoll_reactions] mob {} heavy hit damage={} type={} launch={} m/s",
-            mob.getType().builtInRegistryHolder().key().location(),
+            mob.getType().builtInRegistryHolder().key().identifier(),
             ReactionLauncher.fmt(damage),
             source.getMsgId(),
             ReactionLauncher.fmtVec(launched)

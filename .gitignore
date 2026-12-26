@@ -3,7 +3,7 @@ build/
 out/
 *.class
 .gradle/
-run/
+run*/
 runs/
 .idea/
 .vscode/
@@ -18,3 +18,4 @@ crash-reports/
 .DS_Store
 Thumbs.db
 bin/
+libs/

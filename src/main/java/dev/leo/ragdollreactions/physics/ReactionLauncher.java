@@ -64,8 +64,8 @@ public final class ReactionLauncher {
       if (!ReactionSettings.general().sound().enabled()) {
          return;
       }
-      float pitch = 0.9F + player.serverLevel().getRandom().nextFloat() * 0.2F;
-      player.serverLevel().playSound(
+      float pitch = 0.9F + player.level().getRandom().nextFloat() * 0.2F;
+      player.level().playSound(
          null, player.getX(), player.getY(), player.getZ(),
          ReactionSounds.PUNCH.get(), SoundSource.PLAYERS,
          (float) ReactionSettings.general().sound().volume(), pitch
@@ -83,7 +83,7 @@ public final class ReactionLauncher {
    }
 
    public static void onPlayerReleased(ServerPlayer player) {
-      PLAYER_COOLDOWNS.put(player.getUUID(), player.serverLevel().getGameTime() + (long) ReactionSettings.general().launch().cooldownTicks());
+      PLAYER_COOLDOWNS.put(player.getUUID(), player.level().getGameTime() + (long) ReactionSettings.general().launch().cooldownTicks());
    }
 
    public static void onPlayerLoggedOut(ServerPlayer player) {

@@ -1,6 +1,6 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.140'
+    id 'net.neoforged.moddev' version '2.0.152'
 }
 
 version = mod_version
@@ -18,11 +18,6 @@ java {
 neoForge {
     version = neoforge_version
 
-    parchment {
-        minecraftVersion = parchment_minecraft
-        mappingsVersion = parchment_version
-    }
-
     runs {
         configureEach {
             systemProperty('neoforge.enabledGameTestNamespaces', mod_id)
@@ -32,6 +27,9 @@ neoForge {
         }
         server {
             type = 'server'
+        }
+        gameTestServer {
+            type = 'gameTestServer'
         }
     }
 
@@ -43,57 +41,19 @@ neoForge {
 }
 
 repositories {
-    mavenLocal()
     mavenCentral()
-
-    maven { url = 'https://maven.ryanhcode.dev/releases' }
-
-    maven {
-        url = 'https://maven.ryanhcode.dev/private'
-        authentication { basic(BasicAuthentication) }
-        credentials {
-            username = System.getenv('local_maven_user') ?: project.findProperty('ryanhcodeMavenUser') ?: ''
-            password = System.getenv('local_maven_token') ?: project.findProperty('ryanhcodeMavenToken') ?: ''
-        }
-    }
-
-    exclusiveContent {
-        forRepository {
-            maven {
-                name = 'ParchmentMC'
-                url = 'https://maven.parchmentmc.org/'
-            }
-        }
-        filter { includeGroup('org.parchmentmc.data') }
-    }
 
     maven {
         name = 'NeoForge'
         url = 'https://maven.neoforged.net/releases'
     }
-
-    exclusiveContent {
-        forRepository {
-            maven {
-                name = 'Sponge'
-                url = 'https://repo.spongepowered.org/repository/maven-public'
-            }
-        }
-        filter { includeGroupAndSubgroups('org.spongepowered') }
-    }
 }
 
 dependencies {
-    compileOnly("dev.ryanhcode.sable-companion:sable-companion-common-${minecraft_version}:${sable_companion_version}")
-    compileOnly("dev.ryanhcode.sable:sable-neoforge-${minecraft_version}:${sable_version}") {
-        exclude group: 'foundry.veil'
-        exclude group: 'com.simibubi.create'
-        exclude group: 'net.createmod.ponder'
-        exclude group: 'dev.engine-room.flywheel'
-        exclude group: 'com.tterrag.registrate'
-    }
-
-    implementation("dev.leo.sableplayerragdoll:sable_player_ragdoll-${minecraft_version}:${sable_player_ragdoll_version}")
+    // There is no public Sable release for this Minecraft version. Put the jar of the private port in libs/ to build,
+    // next to the jar of the core ragdoll mod.
+    implementation files("libs/sable-${sable_version}.jar")
+    implementation files("libs/sable_player_ragdoll-${minecraft_version}-${sable_player_ragdoll_version}.jar")
 }
 
 processResources {

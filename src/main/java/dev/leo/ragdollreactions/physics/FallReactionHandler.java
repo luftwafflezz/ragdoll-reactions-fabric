@@ -26,13 +26,13 @@ public final class FallReactionHandler {
       if (fallDamage < fall.minDamage()) {
          return;
       }
-      if (ReactionSettings.suppressions().bounce().enabled() && ReactionSuppressions.isOnBounceBlock(player.serverLevel(), player)) {
+      if (ReactionSettings.suppressions().bounce().enabled() && ReactionSuppressions.isOnBounceBlock(player.level(), player)) {
          return;
       }
 
-      float fallDistance = player.fallDistance;
+      double fallDistance = player.fallDistance;
 
-      long gameTime = player.serverLevel().getGameTime();
+      long gameTime = player.level().getGameTime();
       if (!ReactionLauncher.canTarget(player, gameTime)) {
          return;
       }
@@ -55,7 +55,7 @@ public final class FallReactionHandler {
       if (ReactionSettings.general().debug().logging()) {
          RagdollReactions.LOGGER.info(
             "[ragdoll_reactions] {} hard landing fall={} blocks damage={} impact={} m/s launch={} m/s",
-            player.getGameProfile().getName(),
+            player.getGameProfile().name(),
             ReactionLauncher.fmt(fallDistance),
             ReactionLauncher.fmt(fallDamage),
             ReactionLauncher.fmt(impactSpeed),

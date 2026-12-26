@@ -60,7 +60,7 @@ public final class MobExplosionReactionHandler {
          if (ReactionSettings.general().debug().logging()) {
             RagdollReactions.LOGGER.info(
                "[ragdoll_reactions] mob {} explosion tumble power={} radius={} launch={} m/s",
-               mob.getType().builtInRegistryHolder().key().location(),
+               mob.getType().builtInRegistryHolder().key().identifier(),
                ReactionLauncher.fmt(power),
                ReactionLauncher.fmt(effectiveRadius),
                ReactionLauncher.fmtVec(launched)

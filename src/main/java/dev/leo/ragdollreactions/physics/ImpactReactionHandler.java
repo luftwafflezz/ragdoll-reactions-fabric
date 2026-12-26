@@ -99,7 +99,7 @@ public final class ImpactReactionHandler {
       if (ReactionSettings.general().debug().logging()) {
          RagdollReactions.LOGGER.info(
             "[ragdoll_reactions] {} trigger accel={} m/s speed={} m/s launch={} m/s",
-            player.getGameProfile().getName(),
+            player.getGameProfile().name(),
             ReactionLauncher.fmt(launchSample.deltaSpeed()),
             ReactionLauncher.fmt(launchSample.currentSpeed()),
             ReactionLauncher.fmtVec(launched)
@@ -160,7 +160,7 @@ public final class ImpactReactionHandler {
       String age = clientMotion.ageTicks() == Long.MAX_VALUE ? "none" : Long.toString(clientMotion.ageTicks());
       RagdollReactions.LOGGER.info(
          "[ragdoll_reactions] {} rejected impact reason={} serverAccel={} m/s requiredClientAccel={} m/s serverSpeed={} m/s clientAccel={} m/s clientSpeed={} m/s clientAgeTicks={}",
-         player.getGameProfile().getName(),
+         player.getGameProfile().name(),
          reason,
          ReactionLauncher.fmt(launchSample.deltaSpeed()),
          ReactionLauncher.fmt(requiredClientAccel),

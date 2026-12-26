@@ -33,7 +33,7 @@ public final class HitReactionHandler {
          return;
       }
 
-      long gameTime = player.serverLevel().getGameTime();
+      long gameTime = player.level().getGameTime();
       if (!ReactionLauncher.canTarget(player, gameTime)) {
          return;
       }
@@ -57,7 +57,7 @@ public final class HitReactionHandler {
       if (ReactionSettings.general().debug().logging()) {
          RagdollReactions.LOGGER.info(
             "[ragdoll_reactions] {} heavy hit damage={} type={} launch={} m/s",
-            player.getGameProfile().getName(),
+            player.getGameProfile().name(),
             ReactionLauncher.fmt(damage),
             source.getMsgId(),
             ReactionLauncher.fmtVec(launched)

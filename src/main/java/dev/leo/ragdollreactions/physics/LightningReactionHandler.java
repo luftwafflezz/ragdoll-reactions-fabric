@@ -18,7 +18,7 @@ public final class LightningReactionHandler {
          return;
       }
 
-      long gameTime = player.serverLevel().getGameTime();
+      long gameTime = player.level().getGameTime();
       if (!ReactionLauncher.canTarget(player, gameTime)) {
          return;
       }
@@ -38,7 +38,7 @@ public final class LightningReactionHandler {
       if (ReactionSettings.general().debug().logging()) {
          RagdollReactions.LOGGER.info(
             "[ragdoll_reactions] {} lightning strike launch={} m/s",
-            player.getGameProfile().getName(),
+            player.getGameProfile().name(),
             ReactionLauncher.fmtVec(launched)
          );
       }
