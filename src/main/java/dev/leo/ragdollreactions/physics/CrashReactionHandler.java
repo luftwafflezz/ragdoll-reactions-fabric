@@ -27,7 +27,7 @@ public final class CrashReactionHandler {
          return;
       }
 
-      long gameTime = player.serverLevel().getGameTime();
+      long gameTime = player.level().getGameTime();
       if (!ReactionLauncher.canTarget(player, gameTime)) {
          return;
       }
@@ -54,7 +54,7 @@ public final class CrashReactionHandler {
       if (ReactionSettings.general().debug().logging()) {
          RagdollReactions.LOGGER.info(
             "[ragdoll_reactions] {} fly-into-wall crash originalDamage={} reducedDamage={} launch={} m/s",
-            player.getGameProfile().getName(),
+            player.getGameProfile().name(),
             ReactionLauncher.fmt(originalDamage),
             ReactionLauncher.fmt(reducedDamage),
             ReactionLauncher.fmtVec(launched)

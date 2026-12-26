@@ -100,9 +100,9 @@ public final class RagdollReactionsNeoForge {
 
    private static void onLivingDamagePost(LivingDamageEvent.Post event) {
       if (event.getEntity() instanceof ServerPlayer player) {
-         HitReactionHandler.onPlayerDamaged(player, event.getSource(), event.getNewDamage());
+         HitReactionHandler.onPlayerDamaged(player, event.getSource(), event.getHealthDamage());
       } else if (event.getEntity() instanceof Mob mob) {
-         MobDamageReactionHandler.onMobDamaged(mob, event.getSource(), event.getNewDamage());
+         MobDamageReactionHandler.onMobDamaged(mob, event.getSource(), event.getHealthDamage());
       }
    }
 

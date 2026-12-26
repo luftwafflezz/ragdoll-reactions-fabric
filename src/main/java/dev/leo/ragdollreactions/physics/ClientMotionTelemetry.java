@@ -17,7 +17,7 @@ public final class ClientMotionTelemetry {
    public static void update(ServerPlayer player, float horizontalAccelMetersPerSecond, float horizontalSpeedMetersPerSecond) {
       SAMPLES.put(
          player.getUUID(),
-         new Sample(player.serverLevel().getGameTime(), horizontalAccelMetersPerSecond, horizontalSpeedMetersPerSecond)
+         new Sample(player.level().getGameTime(), horizontalAccelMetersPerSecond, horizontalSpeedMetersPerSecond)
       );
    }
 

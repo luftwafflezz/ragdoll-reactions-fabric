@@ -7,7 +7,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ShieldItem;
-import net.minecraft.world.entity.projectile.windcharge.WindCharge;
+import net.minecraft.world.entity.projectile.hurtingprojectile.windcharge.WindCharge;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3d;
@@ -107,7 +107,7 @@ public final class ExplosionReactionHandler {
          if (ReactionSettings.general().debug().logging()) {
             RagdollReactions.LOGGER.info(
                "[ragdoll_reactions] {} {} explosion tumble power={} radius={} launch={} m/s",
-               player.getGameProfile().getName(),
+               player.getGameProfile().name(),
                kind,
                ReactionLauncher.fmt(power),
                ReactionLauncher.fmt(effectiveRadius),

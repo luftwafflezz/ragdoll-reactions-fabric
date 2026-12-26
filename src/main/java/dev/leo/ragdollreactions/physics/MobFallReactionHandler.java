@@ -33,7 +33,7 @@ public final class MobFallReactionHandler {
          return;
       }
 
-      float fallDistance = mob.fallDistance;
+      double fallDistance = mob.fallDistance;
       double impactSpeed = Math.sqrt(2.0 * GRAVITY_METERS_PER_SECOND_SQUARED * fallDistance);
       double slamSpeed = impactSpeed * fall.slamMultiplier();
 
@@ -52,7 +52,7 @@ public final class MobFallReactionHandler {
       if (ReactionSettings.general().debug().logging()) {
          RagdollReactions.LOGGER.info(
             "[ragdoll_reactions] mob {} hard landing fall={} blocks damage={} launch={} m/s",
-            mob.getType().builtInRegistryHolder().key().location(),
+            mob.getType().builtInRegistryHolder().key().identifier(),
             ReactionLauncher.fmt(fallDistance),
             ReactionLauncher.fmt(fallDamage),
             ReactionLauncher.fmtVec(launched)
